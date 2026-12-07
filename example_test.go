@@ -1,0 +1,25 @@
+package ptr_test
+
+import (
+	"fmt"
+
+	"github.com/arbachak/ptr"
+)
+
+func ExampleTo() {
+	p := ptr.To(42)
+	p64 := ptr.To[int64](42)
+	fmt.Printf("%T %d\n", p, *p)
+	fmt.Printf("%T %d\n", p64, *p64)
+	// Output:
+	// *int 42
+	// *int64 42
+}
+
+func ExampleTo_callback() {
+	printResult := func(f func(int) *int) {
+		fmt.Println(*f(7))
+	}
+	printResult(ptr.To[int])
+	// Output: 7
+}
