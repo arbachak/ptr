@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Go ${{ matrix.go }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, go: '1.18.x', file: to_legacy.go}
+          - {os: ubuntu-latest, go: '1.25.x', file: to_legacy.go}
+          - {os: ubuntu-latest, go: '1.26.x', file: to.go}
+          - {os: ubuntu-latest, go: stable, file: to.go}
+          - {os: windows-latest, go: stable, file: to.go}
+    env:
+      GOTOOLCHAIN: local
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+
+      - name: Check formatting
+        if: runner.os == 'Linux' && matrix.go == 'stable'
+        run: |
+          unformatted=$(gofmt -l .)
+          if [[ -n "$unformatted" ]]; then
+            printf 'Run gofmt on:\n%s\n' "$unformatted" >&2
+            exit 1
+          fi
+
+      - name: Check selected implementation
+        env:
+          EXPECTED_FILE: ${{ matrix.file }}
+        run: |
+          selected=$(
+            go list -f '{{join .GoFiles "\n"}}' . |
+              awk '$0 == "to.go" || $0 == "to_legacy.go"'
+          )
+          echo "Expected $EXPECTED_FILE, selected ${selected:-none}"
+          test "$selected" = "$EXPECTED_FILE"
+
+      - run: go vet ./...
+      - run: go test -count=1 ./...
