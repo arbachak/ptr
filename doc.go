@@ -1,7 +1,7 @@
-// Package ptr contains the ptr.To function.
+// Package ptr provides helpers for working with pointers.
 //
-// Use Go 1.26's new(value) expression instead.
+// In Go 1.26 and later, use new(value) instead of To(value).
 // For a function value, use To.
 //
-// f := ptr.To[int]
+//	f := ptr.To[int]
 package ptr

@@ -23,3 +23,13 @@ func ExampleTo_callback() {
 	printResult(ptr.To[int])
 	// Output: 7
 }
+
+func ExampleFrom() {
+	p := ptr.To(42)
+	var n *int
+	fmt.Println(ptr.From(p))
+	fmt.Println(ptr.From(n))
+	// Output:
+	// 42
+	// 0
+}
