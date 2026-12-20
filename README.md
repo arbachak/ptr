@@ -6,8 +6,15 @@ Generic pointer helpers with zero dependencies.
 
 `ptr.To(value)` returns a pointer to a copy of `value`.
 
+In [Go 1.26 and later](https://go.dev/doc/go1.26#language), you can use `new(value)` instead of `ptr.To(value)`.
+
+Use `ptr.To[int]` when you need a function value.
+
 ```go
 p := ptr.To(42) // *int
+
+f := ptr.To[int] // func(int) *int
+f(7)             // *int
 ```
 
 `ptr.From(p)` returns the value pointed to by `p`, or the zero value if `p` is nil.
@@ -18,7 +25,3 @@ ptr.From(p) // 42
 var n *int
 ptr.From(n) // 0
 ```
-
-In [Go 1.26 and later](https://go.dev/doc/go1.26#language), you can use `new(value)` instead of `ptr.To(value)`.
-
-If you need a function value, use `f := ptr.To[int]`.
