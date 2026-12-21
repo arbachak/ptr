@@ -21,3 +21,16 @@ func TestFrom(t *testing.T) {
 		t.Errorf("From[[]int](nil) = %v, want nil", got)
 	}
 }
+
+func TestFromOr(t *testing.T) {
+	for _, want := range []int{42, 0} {
+		v := want
+		if got := ptr.FromOr(&v, 8080); got != want {
+			t.Errorf("FromOr(&v, 8080) = %d, want %d", got, want)
+		}
+	}
+
+	if got := ptr.FromOr(nil, 8080); got != 8080 {
+		t.Errorf("FromOr(nil, 8080) = %d, want 8080", got)
+	}
+}

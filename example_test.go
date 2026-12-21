@@ -33,3 +33,13 @@ func ExampleFrom() {
 	// 42
 	// 0
 }
+
+func ExampleFromOr() {
+	p := ptr.To(42)
+	var n *int
+	fmt.Println(ptr.FromOr(p, 100))
+	fmt.Println(ptr.FromOr(n, 100))
+	// Output:
+	// 42
+	// 100
+}
