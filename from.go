@@ -8,3 +8,11 @@ func From[T any](p *T) T {
 	}
 	return *p
 }
+
+// FromOr dereferences p, returning def when p is nil.
+func FromOr[T any](p *T, def T) T {
+	if p == nil {
+		return def
+	}
+	return *p
+}

@@ -25,3 +25,10 @@ ptr.From(p) // 42
 var n *int
 ptr.From(n) // 0
 ```
+
+`ptr.FromOr(p, def)` returns the value pointed to by `p`, or `def` if `p` is nil.
+
+```go
+ptr.FromOr(p, 100) // 42
+ptr.FromOr(n, 100) // 100
+```
