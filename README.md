@@ -32,3 +32,10 @@ ptr.From(n) // 0
 ptr.FromOr(p, 100) // 42
 ptr.FromOr(n, 100) // 100
 ```
+
+`ptr.Equal(a, b)` reports whether both pointers are nil or point to equal values.
+
+```go
+ptr.Equal(p, ptr.To(42)) // true
+ptr.Equal(n, ptr.To(0))  // false
+```
