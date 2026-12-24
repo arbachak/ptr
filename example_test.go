@@ -43,3 +43,13 @@ func ExampleFromOr() {
 	// 42
 	// 100
 }
+
+func ExampleEqual() {
+	p := ptr.To(42)
+	var n *int
+	fmt.Println(ptr.Equal(p, ptr.To(42)))
+	fmt.Println(ptr.Equal(n, ptr.To(0)))
+	// Output:
+	// true
+	// false
+}
