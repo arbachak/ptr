@@ -53,3 +53,11 @@ func ExampleEqual() {
 	// true
 	// false
 }
+
+func ExampleClone() {
+	p := ptr.To(42)
+	q := ptr.Clone(p)
+	*q = 100
+	fmt.Println(*p, *q)
+	// Output: 42 100
+}

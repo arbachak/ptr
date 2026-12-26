@@ -39,3 +39,12 @@ ptr.FromOr(n, 100) // 100
 ptr.Equal(p, ptr.To(42)) // true
 ptr.Equal(n, ptr.To(0))  // false
 ```
+
+`ptr.Clone(p)` returns a pointer to a shallow copy of `*p`, or nil if `p` is nil.
+
+```go
+q := ptr.Clone(p)
+*q = 100 // *p is still 42
+
+ptr.Clone(n) // nil
+```
