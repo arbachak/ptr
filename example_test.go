@@ -2,6 +2,7 @@ package ptr_test
 
 import (
 	"fmt"
+	"strconv"
 
 	"github.com/arbachak/ptr"
 )
@@ -60,4 +61,14 @@ func ExampleClone() {
 	*q = 100
 	fmt.Println(*p, *q)
 	// Output: 42 100
+}
+
+func ExampleMap() {
+	p := ptr.To(42)
+	var n *int
+	fmt.Printf("%q\n", *ptr.Map(p, strconv.Itoa))
+	fmt.Println(ptr.Map(n, strconv.Itoa))
+	// Output:
+	// "42"
+	// <nil>
 }
