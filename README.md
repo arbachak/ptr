@@ -45,4 +45,8 @@ ptr.Equal(n, ptr.To(0))  // false
 q := ptr.Clone(p) // shallow copy
 *q = 100          // *p is still 42
 ptr.Clone(n)      // nil
+
+// For Map, also import "strconv".
+ptr.Map(p, strconv.Itoa) // pointer to "42"
+ptr.Map(n, strconv.Itoa) // nil, strconv.Itoa is not called
 ```
