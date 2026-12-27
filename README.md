@@ -17,7 +17,7 @@ go get github.com/arbachak/ptr
 import "github.com/arbachak/ptr"
 ```
 
-`ptr.FromOr` returns the default value only when the pointer is nil.
+For optional fields, `ptr.FromOr` uses the default only when the pointer is `nil`.
 
 ```go
 var retries *int
@@ -46,7 +46,7 @@ q := ptr.Clone(p) // shallow copy
 *q = 100          // *p is still 42
 ptr.Clone(n)      // nil
 
-// For Map, also import "strconv".
-ptr.Map(p, strconv.Itoa) // pointer to "42"
-ptr.Map(n, strconv.Itoa) // nil, strconv.Itoa is not called
+isZero := func(v int) bool { return v == 0 }
+ptr.Map(p, isZero) // pointer to false
+ptr.Map(n, isZero) // nil
 ```
