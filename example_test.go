@@ -3,6 +3,7 @@ package ptr_test
 import (
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/arbachak/ptr"
 )
@@ -53,6 +54,13 @@ func ExampleEqual() {
 	// Output:
 	// true
 	// false
+}
+
+func ExampleEqualFunc() {
+	a := ptr.To("Go")
+	b := ptr.To("go")
+	fmt.Println(ptr.EqualFunc(a, b, strings.EqualFold))
+	// Output: true
 }
 
 func ExampleClone() {

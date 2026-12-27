@@ -42,6 +42,9 @@ ptr.From(n) // 0
 ptr.Equal(p, ptr.To(42)) // true
 ptr.Equal(n, ptr.To(0))  // false
 
+sameLen := func(a, b []int) bool { return len(a) == len(b) }
+ptr.EqualFunc(ptr.To([]int{1}), ptr.To([]int{2}), sameLen) // true
+
 q := ptr.Clone(p) // shallow copy
 *q = 100          // *p is still 42
 ptr.Clone(n)      // nil
